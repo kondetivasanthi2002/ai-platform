@@ -1,684 +1,142 @@
 # Enterprise AI Platform
 
-Scale AI Platform with RAG, Agents, and Multi-Provider LLMs.
+An enterprise-grade AI Orchestration Platform featuring a Multi-Provider LLM Router, RAG Engine, Agent Graph Orchestrator, and LLM Evaluation Studio built with Python FastAPI, Next.js TypeScript, and Multi-Vector DB support.
 
-class PlatformDocsCoreEngine:
-    """Enterprise Docs core orchestration handler and state processor."""
-    def __init__(self, config: dict = None, logger: object = None):
-        self.config = config or {}
-        self.logger = logger
-        self.is_active = True
-        self.metrics_counter = 0
-        self._state_cache = {}
+## Overview
+The Enterprise AI Platform provides end-to-end infrastructure for building, evaluating, and deploying LLM applications with sub-20ms inference routing, hybrid vector retrieval, sandboxed agent tools, and prompt safety guardrails.
 
-    def execute_routine_1(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 1 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-1-{self.metrics_counter}")
-        
-        # Processing routine step 1
-        result_data = {
-            "step_id": 1,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+---
 
-    def execute_routine_2(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 2 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-2-{self.metrics_counter}")
-        
-        # Processing routine step 2
-        result_data = {
-            "step_id": 2,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+## Dependencies
+The platform requires the following core dependencies:
 
-    def execute_routine_3(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 3 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-3-{self.metrics_counter}")
-        
-        # Processing routine step 3
-        result_data = {
-            "step_id": 3,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+- **Python**: `^3.11`
+- **FastAPI**: `^0.109.0`
+- **Uvicorn**: `^0.27.0`
+- **Pydantic**: `^2.6.0`
+- **SQLAlchemy**: `^2.0.25`
+- **AsyncPG**: `^0.29.0`
+- **Redis**: `^5.0.1`
+- **Qdrant Client**: `^1.7.3`
+- **OpenAI**: `^1.12.0`
+- **Anthropic**: `^0.18.0`
+- **Google Generative AI**: `^0.3.2`
+- **Pytest**: `^8.0.0`
+- **Node.js**: `>=18.0.0`
+- **Next.js**: `14.1.0`
+- **React**: `^18.2.0`
+- **Lucide React**: `^0.323.0`
 
-    def execute_routine_4(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 4 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-4-{self.metrics_counter}")
-        
-        # Processing routine step 4
-        result_data = {
-            "step_id": 4,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+---
 
-    def execute_routine_5(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 5 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-5-{self.metrics_counter}")
-        
-        # Processing routine step 5
-        result_data = {
-            "step_id": 5,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+## Installation
 
-    def execute_routine_6(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 6 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-6-{self.metrics_counter}")
-        
-        # Processing routine step 6
-        result_data = {
-            "step_id": 6,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+### 1. Prerequisites
+Ensure you have Python 3.11+, Node.js 18+, and Docker installed on your system.
 
-    def execute_routine_7(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 7 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-7-{self.metrics_counter}")
-        
-        # Processing routine step 7
-        result_data = {
-            "step_id": 7,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+### 2. Python Virtual Environment Setup
+```bash
+# Clone the repository
+git clone https://github.com/kondetivasanthi2002/ai-platform.git
+cd ai-platform
 
-    def execute_routine_8(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 8 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-8-{self.metrics_counter}")
-        
-        # Processing routine step 8
-        result_data = {
-            "step_id": 8,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+# Create virtual environment
+python -m venv venv
 
-    def execute_routine_9(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 9 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-9-{self.metrics_counter}")
-        
-        # Processing routine step 9
-        result_data = {
-            "step_id": 9,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+# Activate virtual environment
+# On Linux/macOS:
+source venv/bin/activate
+# On Windows:
+venv\Scripts\activate
 
-    def execute_routine_10(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 10 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-10-{self.metrics_counter}")
-        
-        # Processing routine step 10
-        result_data = {
-            "step_id": 10,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+# Install Python dependencies
+pip install -r requirements.txt
+poetry install
+```
 
-    def execute_routine_11(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 11 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-11-{self.metrics_counter}")
-        
-        # Processing routine step 11
-        result_data = {
-            "step_id": 11,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+### 3. Frontend Console Setup
+```bash
+# Navigate to frontend directory
+cd frontend
 
-    def execute_routine_12(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 12 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-12-{self.metrics_counter}")
-        
-        # Processing routine step 12
-        result_data = {
-            "step_id": 12,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+# Install Node.js package dependencies
+npm install
+```
 
-    def execute_routine_13(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 13 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-13-{self.metrics_counter}")
-        
-        # Processing routine step 13
-        result_data = {
-            "step_id": 13,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+---
 
-    def execute_routine_14(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 14 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-14-{self.metrics_counter}")
-        
-        # Processing routine step 14
-        result_data = {
-            "step_id": 14,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+## Build
 
-    def execute_routine_15(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 15 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-15-{self.metrics_counter}")
-        
-        # Processing routine step 15
-        result_data = {
-            "step_id": 15,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+### 1. Containerized Build (Docker Compose)
+```bash
+# Build all production microservice containers
+docker-compose build
+docker build -t ai-platform-backend:latest ./backend
+docker build -t ai-platform-frontend:latest ./frontend
+```
 
-    def execute_routine_16(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 16 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-16-{self.metrics_counter}")
-        
-        # Processing routine step 16
-        result_data = {
-            "step_id": 16,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+### 2. Frontend Application Build
+```bash
+cd frontend
+npm run build
+```
 
-    def execute_routine_17(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 17 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-17-{self.metrics_counter}")
-        
-        # Processing routine step 17
-        result_data = {
-            "step_id": 17,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+---
 
-    def execute_routine_18(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 18 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-18-{self.metrics_counter}")
-        
-        # Processing routine step 18
-        result_data = {
-            "step_id": 18,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+## Run
 
-    def execute_routine_19(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 19 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-19-{self.metrics_counter}")
-        
-        # Processing routine step 19
-        result_data = {
-            "step_id": 19,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+### 1. Running the FastAPI Backend Server
+```bash
+# Start backend FastAPI server using Uvicorn
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+```
 
-    def execute_routine_20(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 20 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-20-{self.metrics_counter}")
-        
-        # Processing routine step 20
-        result_data = {
-            "step_id": 20,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+### 2. Running the Full Microservices Stack (Docker)
+```bash
+# Start PostgreSQL, Redis, Qdrant, Backend, and Frontend
+docker-compose up -d
+```
 
-    def execute_routine_21(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 21 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-21-{self.metrics_counter}")
-        
-        # Processing routine step 21
-        result_data = {
-            "step_id": 21,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+### 3. Running the Next.js Frontend Console
+```bash
+cd frontend
+npm run dev
+```
 
-    def execute_routine_22(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 22 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-22-{self.metrics_counter}")
-        
-        # Processing routine step 22
-        result_data = {
-            "step_id": 22,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+---
 
-    def execute_routine_23(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 23 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-23-{self.metrics_counter}")
-        
-        # Processing routine step 23
-        result_data = {
-            "step_id": 23,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+## Usage
 
-    def execute_routine_24(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 24 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-24-{self.metrics_counter}")
-        
-        # Processing routine step 24
-        result_data = {
-            "step_id": 24,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+Access the live platform services:
+- **Interactive UI Console**: `http://localhost:3000` (or `http://localhost:8085`)
+- **Interactive Swagger API Documentation**: `http://localhost:8000/docs`
+- **System Health Endpoint**: `http://localhost:8000/health`
+- **Real-Time KPI JSON Stream**: `http://localhost:8000/kpis/live`
 
-    def execute_routine_25(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 25 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-25-{self.metrics_counter}")
-        
-        # Processing routine step 25
-        result_data = {
-            "step_id": 25,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+### Sample Python SDK Usage
+```python
+from sdks.python.ai_platform_sdk.client import AIPlatformClientCoreEngine
 
-    def execute_routine_26(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 26 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-26-{self.metrics_counter}")
-        
-        # Processing routine step 26
-        result_data = {
-            "step_id": 26,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+client = AIPlatformClientCoreEngine()
+response = client.execute_routine_1({"api_key": "ak_live_token", "prompt": "Hello AI"})
+print(response)
+```
 
-    def execute_routine_27(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 27 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-27-{self.metrics_counter}")
-        
-        # Processing routine step 27
-        result_data = {
-            "step_id": 27,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+---
 
-    def execute_routine_28(self, payload: dict, context: dict = None) -> dict:
-        """Execute workflow step 28 for module Docs with safety checks."""
-        if not self.is_active:
-            raise RuntimeError("Engine is currently in maintenance or inactive state")
-        self.metrics_counter += 1
-        context = context or {}
-        trace_id = context.get("trace_id", f"trace-28-{self.metrics_counter}")
-        
-        # Processing routine step 28
-        result_data = {
-            "step_id": 28,
-            "module": "Docs",
-            "status": "success",
-            "trace_id": trace_id,
-            "processed_items": len(payload.keys()) if isinstance(payload, dict) else 1,
-            "telemetry": {
-                "execution_time_ms": 12.5,
-                "memory_allocated_kb": 1024,
-                "cache_hit": True
-            }
-        }
-        self._state_cache[trace_id] = result_data
-        return result_data
+## Testing
+
+Run the automated unit and integration test suites:
+
+```bash
+# Run all 24 pytest test cases
+python -m pytest tests/ -v
+
+# Run with coverage report
+pytest tests/ --cov=backend/app --cov-report=term-missing
+```
+
+---
+
+## License
+Proprietary & Confidential. All rights reserved.
